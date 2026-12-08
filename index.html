@@ -43,7 +43,7 @@
 <button aria-expanded="false" aria-label="Abrir menu" class="menu-toggle" id="menuToggle">☰</button>
 <!-- Links do menu: levam às seções da página (#inicio, #comunidades, ...). -->
 <nav aria-label="Navegação principal" class="navlinks" id="navLinks"><a href="#inicio">Paróquia</a><a href="#comunidades">Comunidades</a><a href="#sacramentos">Sacramentos</a><a href="#pastorais">Pastorais</a><a href="liturgia.html">Liturgia</a><a href="#noticias">Notícias</a><a href="#contato">Contato</a></nav>
-<button class="nav-action" data-open="dizimo" type="button"><span aria-hidden="true" class="tithe-heart">♡</span> Seja Dizimista</button>
+<a class="nav-action" href="donacao.html"><span aria-hidden="true" class="tithe-heart">♡</span> Seja Dizimista</a>
 </div>
 <!-- FAIXA DE MISSAS: horários das celebrações e mini player de rádio. -->
 <div aria-label="Horários das celebrações" class="mass-ribbon" id="missas">
@@ -300,7 +300,7 @@
 <img alt="Celebração e comunidade reunida" src="imgs/galeria/galeria-08-celebracao-e-comunidade.webp"/>
 <span>Celebração e comunidade reunida</span></button></div><small class="gallery-note">Registros reais da vida e das celebrações da nossa comunidade.</small></div>
 <!-- Chamada "Participe desta missão" (apoio/Pix) que acompanha a rolagem. -->
-<aside class="support-sticky"><div class="support-copy"><span class="eyebrow">Participe desta missão</span><h2>Ajude-nos a evangelizar</h2><p>Sua contribuição fortalece a vida comunitária, as ações pastorais e as necessidades da paróquia.</p><small>Escaneie o QR Code com o aplicativo do seu banco.</small></div><div class="pix-qr"><div class="qr-placeholder"><span>PIX</span><b>QR CODE</b><small>Inserir QR oficial</small></div><strong>Contribua pelo PIX</strong></div><button class="btn" data-open="apoio" type="button">Saiba como contribuir</button></aside>
+<aside class="support-sticky"><div class="support-copy"><span class="eyebrow">Participe desta missão</span><h2>Ajude-nos a evangelizar</h2><p>Sua contribuição fortalece a vida comunitária, as ações pastorais e as necessidades da paróquia.</p><small>Contribua com segurança por PIX ou cartão.</small></div><div class="pix-qr"><div class="qr-placeholder"><span>PIX</span><b>ONLINE</b><small>Mercado Pago</small></div><strong>Contribua pelo PIX ou cartão</strong></div><a class="btn" href="donacao.html">Fazer uma doação</a></aside>
 </div></div></section>
 <!-- SEÇÃO EQUIPE: Papa, bispos e padre; clicar num card abre o perfil. -->
 <section id="equipe"><div class="container">
@@ -370,6 +370,7 @@
 <div id="enrollmentModal" role="dialog" aria-modal="true" aria-labelledby="enrollTitle"><div class="enroll-box"><h2 id="enrollTitle">Inscrição</h2><p>Preencha os dados para iniciar sua inscrição. A secretaria confirmará os próximos passos.</p><form id="enrollForm"><div class="enroll-grid"><label class="full">Sacramento / atividade<select name="sacramento" id="enrollSacramento"><option>Batismo</option><option>Catequese</option><option>Crisma</option></select></label><label>Nome da pessoa<input name="nome" required></label><label>Data de nascimento<input name="nascimento" type="date" required></label><label class="full">Endereço completo<input name="endereco" required></label><label>Telefone<input name="telefone" type="tel" required></label><label>Nome do responsável<input name="responsavel"></label><label>Telefone do responsável<input name="telResponsavel" type="tel"></label><label>E-mail<input name="email" type="email"></label><label class="full">Observações<textarea name="observacoes" rows="3"></textarea></label></div><div class="enroll-actions"><button type="button" class="secondary" id="closeEnroll">Cancelar</button><button type="submit">Enviar pelo WhatsApp</button></div></form></div></div>
 
 <!-- Todos os scripts do site (menus, pop-ups, rádio, liturgia, etc.) -->
+<script src="js/demo-mode.js"></script>
 <script src="js/script.js"></script>
 </body>
 </html>

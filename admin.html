@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Área Administrativa | Paróquia</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body class="admin-page">
+  <main class="admin-shell">
+    <section class="admin-login" id="adminLogin">
+      <a class="brand" href="index.html"><img alt="Logo da Paróquia" src="imgs/logo/logo-paroquia.png"/><span>Paróquia<br/>São Paulo Apóstolo</span></a>
+      <h1>Área administrativa</h1>
+      <form id="adminLoginForm" class="donation-form">
+        <label>E-mail<input name="email" type="email" autocomplete="username" required/></label>
+        <label>Senha<input name="password" type="password" autocomplete="current-password" required/></label>
+        <button class="btn gold" type="submit">Entrar</button>
+      </form>
+      <p class="form-feedback" id="adminLoginFeedback" aria-live="polite"></p>
+    </section>
+
+    <section class="admin-dashboard" id="adminDashboard" hidden>
+      <header class="admin-topbar">
+        <div><span class="kicker">Painel paroquial</span><h1>Visão geral</h1></div>
+        <button type="button" class="btn outline" id="adminLogout">Sair</button>
+      </header>
+      <div class="admin-actions">
+        <label>Mês do relatório <input type="month" id="reportMonth"/></label>
+        <button type="button" class="btn" id="runReminders">Agendar lembretes</button>
+        <button type="button" class="btn outline" id="loadUsers">Ver fiéis</button>
+      </div>
+      <div class="metric-grid">
+        <article><span>Total do mês</span><strong id="metricTotal">R$ 0,00</strong></article>
+        <article><span>Dízimos</span><strong id="metricTithes">R$ 0,00</strong></article>
+        <article><span>Doadores</span><strong id="metricDonors">0</strong></article>
+      </div>
+      <div class="admin-content-grid">
+        <article class="admin-panel">
+          <h2>Maiores doações do mês</h2>
+          <p class="panel-note">Somente fiéis com consentimento aparecem com nome no ranking público.</p>
+          <div id="rankingList"></div>
+        </article>
+        <article class="admin-panel">
+          <h2>Evolução dos últimos meses</h2>
+          <div id="monthlyChart" class="bar-chart" aria-label="Gráfico mensal"></div>
+        </article>
+      </div>
+      <article class="admin-panel" id="pendingPanel">
+        <h2>Pendências mensais</h2>
+        <div id="pendingList"></div>
+      </article>
+      <article class="admin-panel" id="usersPanel" hidden>
+        <h2>Fiéis cadastrados</h2>
+        <div id="usersList"></div>
+      </article>
+    </section>
+  </main>
+  <script src="js/demo-mode.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

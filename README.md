@@ -74,11 +74,47 @@ O caminho é configurado em `js/script.js`, na função `showVideoNotice()`.
 
 Envie a pasta inteira para o servidor web e mantenha a estrutura de diretórios. Abra `index.html` para a página principal ou `liturgia.html` diretamente para a Liturgia.
 
+## Sistema de doacoes
+
+O projeto inclui backend, cadastro de fiéis, painel administrativo, PIX/cartão pelo Mercado Pago, histórico, pendências, lembretes e gráficos.
+
+### Instalação
+
+```text
+npm install
+cp .env.example .env
+npm run migrate
+npm run create-admin
+npm start
+```
+
+Configure no `.env`:
+
+- `DATABASE_URL`: conexão PostgreSQL;
+- `JWT_SECRET`: chave longa e aleatória;
+- `MERCADO_PAGO_ACCESS_TOKEN`: token privado;
+- `MERCADO_PAGO_WEBHOOK_SECRET`: segredo do webhook;
+- `APP_URL`: URL pública HTTPS;
+- `DATABASE_SSL=true` em produção, com certificado validado; configure `DATABASE_CA` se o provedor do PostgreSQL exigir um certificado CA específico. Use `DATABASE_SSL=false` apenas no PostgreSQL local de desenvolvimento.
+- `ADMIN_BOOTSTRAP_EMAIL` e `ADMIN_BOOTSTRAP_PASSWORD`: conta inicial do administrador.
+
+As páginas estarão disponíveis em `/donacao.html` e `/admin.html`. Os pagamentos serão confirmados no webhook do Mercado Pago e nenhum dado de cartão ficará armazenado pela paróquia.
+
+### Demonstração estática no GitHub Pages
+
+Em domínios `*.github.io`, as páginas de doação e administração usam automaticamente um modo de demonstração sem backend. Para testar localmente, abra `donacao.html?demo=1` e `admin.html?demo=1`.
+
+- Acesso administrativo fictício: `admin@demo.local` / `Demo123!`.
+- Cadastros e doações simuladas ficam somente no armazenamento local do navegador e não são compartilhados entre visitantes.
+- Uma doação DEMO nunca processa PIX, cartão ou cobrança real.
+- Não use dados pessoais reais nessa demonstração. O acesso administrativo é público e não protege dados reais.
+
 ## Serviços externos
 
 - **Liturgia diária:** API em `liturgia.up.railway.app`, com fontes e proxies alternativos.
 - **Rádios ao vivo:** transmissões das emissoras católicas.
 - **WhatsApp, Instagram, Facebook, YouTube, Google Maps e Vatican News:** links externos.
+ - **Mercado Pago:** pagamentos PIX e cartão da página de doações.
 
 ## Pontos que ainda precisam de conteúdo oficial
 
