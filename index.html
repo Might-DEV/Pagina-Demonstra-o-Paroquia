@@ -157,7 +157,7 @@
 <div class="sacraments-heading"><span class="sacraments-kicker">Vida sacramental</span><h2>Sacramentos</h2>
 <p>Conheça os sete sacramentos e os caminhos da vida cristã.</p></div>
 <div aria-label="Escolha um sacramento" class="sacrament-tabs" role="tablist">
-<button aria-selected="true" class="sacrament-tab active" data-sacrament="0" role="tab">Batismo</button><button aria-selected="false" class="sacrament-tab" data-sacrament="1" role="tab">Eucaristia</button><button aria-selected="false" class="sacrament-tab" data-sacrament="2" role="tab">Confirmação</button><button aria-selected="false" class="sacrament-tab" data-sacrament="3" role="tab">Reconciliação</button><button aria-selected="false" class="sacrament-tab" data-sacrament="4" role="tab">Unção</button><button aria-selected="false" class="sacrament-tab" data-sacrament="5" role="tab">Matrimônio</button><button aria-selected="false" class="sacrament-tab" data-sacrament="6" role="tab">Ordem</button></div>
+<button id="sacrament-tab-0" aria-controls="sacramentFeature" aria-selected="true" tabindex="0" class="sacrament-tab active" data-sacrament="0" role="tab">Batismo</button><button id="sacrament-tab-1" aria-controls="sacramentFeature" aria-selected="false" tabindex="-1" class="sacrament-tab" data-sacrament="1" role="tab">Eucaristia</button><button id="sacrament-tab-2" aria-controls="sacramentFeature" aria-selected="false" tabindex="-1" class="sacrament-tab" data-sacrament="2" role="tab">Confirmação</button><button id="sacrament-tab-3" aria-controls="sacramentFeature" aria-selected="false" tabindex="-1" class="sacrament-tab" data-sacrament="3" role="tab">Reconciliação</button><button id="sacrament-tab-4" aria-controls="sacramentFeature" aria-selected="false" tabindex="-1" class="sacrament-tab" data-sacrament="4" role="tab">Unção</button><button id="sacrament-tab-5" aria-controls="sacramentFeature" aria-selected="false" tabindex="-1" class="sacrament-tab" data-sacrament="5" role="tab">Matrimônio</button><button id="sacrament-tab-6" aria-controls="sacramentFeature" aria-selected="false" tabindex="-1" class="sacrament-tab" data-sacrament="6" role="tab">Ordem</button></div>
 <div aria-live="polite" class="sacrament-feature" id="sacramentFeature"></div><p class="sacrament-image-credit">Imagens: série <i>Os Sete Sacramentos</i>, de Nicolas Poussin (séc. XVII), obras em domínio público.</p></div></section>
 <!-- SEÇÃO PASTORAIS: cards criados pelo JavaScript e formulário "Faça parte da nossa missão" (envia para o WhatsApp). -->
 <section id="pastorais"><div class="container">
@@ -165,7 +165,12 @@
 <div class="pastoral-grid" id="pastoralGrid"></div>
 <div class="join-box"><div><h3>Faça parte da nossa missão</h3><p>Quer participar de uma pastoral? Informe seus dados e a equipe receberá seu interesse pelo WhatsApp da secretaria.</p></div>
 <!-- Formulário de interesse em participar de uma pastoral. -->
-<form class="form-grid" id="joinForm"><input name="nome" placeholder="Seu nome" required=""><input name="telefone" placeholder="Telefone / WhatsApp" required="" type="tel"/><select class="full" name="pastoral" required=""><option value="">Selecione uma pastoral</option></select><textarea class="full" name="mensagem" placeholder="Conte um pouco sobre seu interesse"></textarea><button class="btn full" type="submit">Enviar interesse</button></input></form>
+<form class="form-grid" id="joinForm">
+<label for="joinName"><span>Seu nome</span><input id="joinName" name="nome" placeholder="Seu nome" required=""></label>
+<label for="joinPhone"><span>Telefone / WhatsApp</span><input id="joinPhone" name="telefone" placeholder="Telefone / WhatsApp" required="" type="tel"></label>
+<label class="full" for="joinPastoral"><span>Pastoral</span><select id="joinPastoral" name="pastoral" required=""><option value="">Selecione uma pastoral</option></select></label>
+<label class="full" for="joinMessage"><span>Mensagem</span><textarea id="joinMessage" name="mensagem" placeholder="Conte um pouco sobre seu interesse"></textarea></label>
+<button class="btn full" type="submit">Enviar interesse</button></form>
 </div>
 </div></section>
 <!-- SEÇÃO REZE CONOSCO: abre os pop-ups de vela virtual, intenção de missa e terço. -->
@@ -301,13 +306,13 @@
 <section id="equipe"><div class="container">
 <div class="section-head"><span class="kicker">Nossa Igreja</span><h2>Pastores e representantes</h2><p>Pessoas que acompanham e servem à caminhada da Igreja.</p></div>
 <div class="team-grid"><!-- Card de pessoa da equipe (clicar abre o perfil). -->
-<article aria-label="Ver perfil" class="card person" role="button" tabindex="0">
+<button aria-label="Ver perfil de Papa Leão XIV" class="card person" type="button">
 <img alt="Papa Leão XIV" loading="lazy" src="imgs/equipe/papa-leao-xiv.jpg"/>
 <h3>PAPA LEÃO XIV</h3><p>Papa da Igreja Católica</p>
-</article><!-- Card de pessoa da equipe (clicar abre o perfil). -->
-<article aria-label="Ver perfil" class="card person" role="button" tabindex="0"><img alt="Dom Giambattista Diquattro" src="imgs/equipe/dom-giambattista-diquattro.webp"/><h3>DOM GIAMBATTISTA DIQUATTRO</h3><p>Núncio Apostólico</p></article><!-- Card de pessoa da equipe (clicar abre o perfil). -->
-<article aria-label="Ver perfil" class="card person" role="button" tabindex="0"><img alt="Dom Pedro Luiz Stringhini" src="imgs/equipe/dom-pedro-luiz-stringhini.webp"/><h3>DOM PEDRO LUIZ STRINGHINI</h3><p>Bispo Diocesano</p></article><!-- Card de pessoa da equipe (clicar abre o perfil). -->
-<article aria-label="Ver perfil" class="card person" role="button" tabindex="0"><img alt="Pe. Victor Almeida M. da Silva" src="imgs/equipe/pe-victor-almeida.webp"/><h3>PE. VICTOR ALMEIDA M. DA SILVA</h3><p>Pároco</p></article></div>
+</button><!-- Card de pessoa da equipe (clicar abre o perfil). -->
+<button aria-label="Ver perfil de Dom Giambattista Diquattro" class="card person" type="button"><img alt="Dom Giambattista Diquattro" src="imgs/equipe/dom-giambattista-diquattro.webp"/><h3>DOM GIAMBATTISTA DIQUATTRO</h3><p>Núncio Apostólico</p></button><!-- Card de pessoa da equipe (clicar abre o perfil). -->
+<button aria-label="Ver perfil de Dom Pedro Luiz Stringhini" class="card person" type="button"><img alt="Dom Pedro Luiz Stringhini" src="imgs/equipe/dom-pedro-luiz-stringhini.webp"/><h3>DOM PEDRO LUIZ STRINGHINI</h3><p>Bispo Diocesano</p></button><!-- Card de pessoa da equipe (clicar abre o perfil). -->
+<button aria-label="Ver perfil de Pe. Victor Almeida M. da Silva" class="card person" type="button"><img alt="Pe. Victor Almeida M. da Silva" src="imgs/equipe/pe-victor-almeida.webp"/><h3>PE. VICTOR ALMEIDA M. DA SILVA</h3><p>Pároco</p></button></div>
 </div></section>
 <!-- SEÇÃO CONTATO: endereço, horários, redes sociais, mapa e formulário (envia para o WhatsApp). -->
 <section class="soft" id="contato"><div class="container">

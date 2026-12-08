@@ -47,6 +47,7 @@ function renderSacrament(index=0){
   document.querySelectorAll(".sacrament-tab").forEach((t,i)=>{
     t.classList.toggle("active",i===index);
     t.setAttribute("aria-selected",i===index?"true":"false");
+    t.setAttribute("tabindex",i===index?"0":"-1");
   });
   const imageAlt = {
     0:"Batismo: rito de iniciação cristã",
@@ -57,7 +58,10 @@ function renderSacrament(index=0){
     5:"Matrimônio: união sacramental",
     6:"Ordem: serviço ministerial na Igreja"
   };
-  document.getElementById("sacramentFeature").innerHTML=`
+  const feature=document.getElementById("sacramentFeature");
+  feature.setAttribute("role","tabpanel");
+  feature.setAttribute("aria-labelledby","sacrament-tab-"+index);
+  feature.innerHTML=`
     <div class="sacrament-copy">
       <span class="sacrament-number">0${index+1} / 07</span>
       <h3>${s.name}</h3>
@@ -348,7 +352,6 @@ function showPastorProfile(index){
 }
 document.querySelectorAll("#equipe .person").forEach((card,index)=>{
  card.addEventListener("click",()=>showPastorProfile(index));
- card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();showPastorProfile(index)}});
 });
 
 // Referências do pop-up genérico (fundo escuro e área de conteúdo).
@@ -1026,7 +1029,22 @@ function init() {
   // Mostra o primeiro sacramento (Batismo) por padrão
   renderSacrament(0);
   // Troca o sacramento ao clicar nas abas
-  document.querySelector('.sacrament-tabs').addEventListener('click',e=>{const t=e.target.closest('[data-sacrament]');if(t)renderSacrament(Number(t.dataset.sacrament));});
+  const sacramentTabs=document.querySelector('.sacrament-tabs');
+  sacramentTabs.addEventListener('click',e=>{const t=e.target.closest('[data-sacrament]');if(t)renderSacrament(Number(t.dataset.sacrament));});
+  sacramentTabs.addEventListener('keydown',e=>{
+    if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;
+    const tabs=[...sacramentTabs.querySelectorAll('[role="tab"]')];
+    const current=tabs.indexOf(document.activeElement);
+    if(current<0)return;
+    e.preventDefault();
+    let next=current;
+    if(e.key==="ArrowRight")next=(current+1)%tabs.length;
+    if(e.key==="ArrowLeft")next=(current-1+tabs.length)%tabs.length;
+    if(e.key==="Home")next=0;
+    if(e.key==="End")next=tabs.length-1;
+    tabs[next].focus();
+    renderSacrament(Number(tabs[next].dataset.sacrament));
+  });
   // Desenha os cards das pastorais
   renderPastorals();
   // Desenha a agenda e a lista de materiais
