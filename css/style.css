@@ -120,6 +120,9 @@ img {
 .navlinks a:hover {
   color:var(--wine-soft);
 }
+.mobile-auth-link {
+  display:none;
+}
 .nav-action,
 .btn {
   display:inline-flex;
@@ -4179,6 +4182,20 @@ header.topbar.is-scrolled .brand img {
     bottom:7px!important;
     right:auto!important;
     width:36px!important;
+  }
+  #navLinks .mobile-auth-link {
+    display:flex!important;
+    justify-content:center;
+    margin-top:14px;
+    padding:14px 16px!important;
+    border:0!important;
+    border-radius:12px;
+    background:var(--wine);
+    color:#fff!important;
+    text-align:center;
+  }
+  #navLinks .mobile-auth-link::after {
+    display:none!important;
   }
   body.mobile-nav-open {
     overflow:visible;
