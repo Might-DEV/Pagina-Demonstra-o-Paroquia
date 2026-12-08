@@ -142,6 +142,25 @@ img {
   background:var(--wine-deep);
   transform:translateY(-1px);
 }
+.nav-action-label {
+  display:grid;
+}
+.nav-action-label-default,
+.nav-action-label-hover {
+  grid-area:1 / 1;
+  transition:opacity .32s ease-in-out;
+}
+.nav-action-label-hover {
+  opacity:0;
+}
+.nav-action:hover .nav-action-label-default,
+.nav-action:focus-visible .nav-action-label-default {
+  opacity:0;
+}
+.nav-action:hover .nav-action-label-hover,
+.nav-action:focus-visible .nav-action-label-hover {
+  opacity:1;
+}
 
 /* ── Botões ── Botão padrão do site e suas variações (dourado, claro e contorno). */
 .btn.gold {
